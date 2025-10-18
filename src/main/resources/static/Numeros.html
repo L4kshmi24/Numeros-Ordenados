@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cliente-Servidor</title>
+  <style>
+    * {
+      font-family: Georgia, sans-serif;
+      margin: 0; padding: 0;
+    }
+    section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%; min-height: 100vh;
+      background: url(fondo2.jpg) no-repeat center/cover;
+    }
+    .contenedor {
+      width: 400px;
+      border: 2px solid rgba(255,255,255,.6);
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      height: 450px;
+      display: flex; justify-content: center; align-items: center;
+      transition: all .4s ease-in-out;
+    }
+    .contenedor:hover {
+      border-color: #47909a;
+      box-shadow: 0 0 30px #0848a0, 0 0 50px rgba(0, 136, 255, 0.5);
+    }
+    h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 2rem;
+    }
+    .input-contenedor {
+      position: relative;
+      margin: 30px 0;
+      width: 300px;
+      border-bottom: 3px solid #fff;
+    }
+    label {
+      position: absolute;
+      top: 50%; left: 5px;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: large;
+      pointer-events: none;
+      transition: .6s;
+    }
+    input:focus ~ label, input:valid ~ label {
+      top: -5px;
+    }
+    input {
+      width: 100%;
+      height: 50px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: large;
+      color: #fff;
+      padding-bottom: 5px;
+    }
+    button {
+      width: 100%;
+      height: 45px;
+      border-radius: 40px;
+      background: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: large;
+      transition: .3s;
+    }
+    .input-contenedor input[name="fecha"] {
+    position: relative;
+    width: 100%;
+    text-align: right;
+}
+    button:hover {
+      background-color: #30becbd1;
+      box-shadow: 0 0 20px #fff;
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <div class="contenedor">
+      <div class="formulario">
+        <form action="/Ordenar" method="POST">
+          <h2>Registro</h2>          
+          <div class="input-contenedor">
+            <input type="text" required id="Numero1" name="Numero1">
+            <label for="Numero1">Numero1:</label>
+          </div>
+          <div class="input-contenedor">
+            <input type="text" required id="Numero2" name="Numero2">
+            <label for="Numero2">Numero2:</label>
+          </div>
+          <div class="input-contenedor">
+            <input type="text" required id="Numero3" name="Numero3">
+            <label for="Numero3">Numero3:</label>
+          </div>
+          <div class="input-contenedor">
+            <input type="text" required id="Numero4" name="Numero4">
+            <label for="Numero4">Numero4:</label>
+          </div>
+          <div class="input-contenedor">
+            <input type="text" required id="Numero5" name="Numero5">
+            <label for="Numero5">Numero5:</label>
+          </div>
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

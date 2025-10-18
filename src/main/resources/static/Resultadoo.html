@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Numeros Ordenados con Éxito</title>
+    <style>
+        body {
+            background-image: url('fondo2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white; 
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div class="bg-gray-800 p-10 rounded-2xl border-2 border-blue-500 text-center w-full max-w-md shadow-2xl transition duration-500 ease-in-out transform hover:scale-105">
+        <h1 class="text-3xl font-bold text-blue-400 mb-4">¡Números Ordenados!</h1>
+        <p class="text-lg mb-6 text-gray-200">Tus números fueron ordenados:</p>
+        <div class="bg-gray-900 p-6 rounded-lg mb-6 border border-gray-700">
+            <p id="numOrDisplay" class="text-2xl font-mono text-blue-200">Cargando...</p>
+        </div>
+        <button onclick="window.location.href='Numeros.html'" 
+                class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full text-white font-bold transition duration-300 ease-in-out shadow-lg hover:shadow-xl">
+            Nuevos Números
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            // El valor de 'numOr' está codificado, pero URLSearchParams lo decodifica automáticamente.
+            const numOr = urlParams.get('numOr');
+            const display = document.getElementById('numOrDisplay');
+            
+            if (numOr) {
+                // Si usamos List.toString() en Java, aquí aparecerá: [10, 20, 30]
+                // Si usamos la codificación limpia, aparecerá: 10, 20, 30
+                display.textContent = numOr;
+            } else {
+                // Manejo de error o de la redirección fallida
+                display.textContent = "Error: No se pudo obtener la lista.";
+                display.classList.add('text-red-500');
+            }
+        });
+    </script>
+</body>
+</html>
